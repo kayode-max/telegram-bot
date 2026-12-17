@@ -551,7 +551,7 @@ methods (`Allow: GET` header set).
 | Variable | Default | Effect |
 |---|---|---|
 | `HEALTH_HOST` | `127.0.0.1` | Bind address for the health server |
-| `HEALTH_PORT` | `8787` (or `PORT` if set by platform) | TCP port; `0` disables the listener |
+| `HEALTH_PORT` | `8787` (or `PORT` if set by platform) | Integer TCP port `0`–`65535`; `0` disables the listener; partially numeric values are rejected. `dist/healthcheck.js` resolves it the same way |
 | `HEALTH_STALE_MS` | `90000` | `/health` returns 503 if no successful poll within this window |
 | `ATOM_FEED_ENABLED` | `false` | Enables the read-only `GET /atom` route on the health listener |
 | `ATOM_FEED_MAX_ENTRIES` | `50` | Maximum decoded events retained for the feed (minimum 1) |
